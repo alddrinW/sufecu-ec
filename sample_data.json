@@ -1,0 +1,66 @@
+{
+  "parties": [
+    {
+      "name": "Lista 1 - Centro Democrático",
+      "acronym": "CD",
+      "color": "#e07216",
+      "representative": "Jimmy Jairala",
+      "foundationDate": "2012-01-01T00:00:00Z"
+    },
+    {
+      "name": "Lista 5 - Revolución Ciudadana",
+      "acronym": "RC",
+      "color": "#00b2e3",
+      "representative": "Luisa González"
+    },
+    {
+      "name": "Lista 21 - CREO",
+      "acronym": "CREO",
+      "color": "#014c8f",
+      "representative": "Guillermo Lasso"
+    },
+    {
+      "name": "Lista 35 - Alianza PAIS",
+      "acronym": "AP",
+      "color": "#9bcc3b",
+      "representative": "Lenin Moreno"
+    }
+  ],
+  "candidates": [
+    {
+      "fullName": "Carlos Rabascall",
+      "idHash": "1700000001",
+      "partyName": "Lista 1 - Centro Democrático",
+      "vicepresident": "Ana García",
+      "workPlan": "Nuestro plan de trabajo se centra en la reactivación económica, el fortalecimiento de la educación pública con nuevas tecnologías y la creación de un sistema de salud preventivo accesible para todos los estudiantes."
+    },
+    {
+      "fullName": "Andrés Arauz",
+      "idHash": "1700000005",
+      "partyName": "Lista 5 - Revolución Ciudadana",
+      "vicepresident": "Pierina Correa",
+      "workPlan": "Buscamos recuperar la soberanía digital del país. Proponemos becas estudiantiles ampliadas, un banco nacional de ideas para emprendedores jóvenes y la integración de la IA en la malla curricular universitaria."
+    },
+    {
+      "fullName": "Juan Fernando Velasco",
+      "idHash": "1700000021",
+      "partyName": "Lista 21 - CREO",
+      "vicepresident": "María Paula Romo",
+      "workPlan": "El plan prioriza la cultura, la innovación tecnológica y el deporte como motores de cambio. Implementaremos un fondo semilla para startups creadas por estudiantes y facilitaremos pasantías internacionales."
+    },
+    {
+      "fullName": "Xavier Hervas",
+      "idHash": "1700000035",
+      "partyName": "Lista 35 - Alianza PAIS",
+      "vicepresident": "Luz Elena Coloma",
+      "workPlan": "Enfoque principal en la agroindustria y la sostenibilidad. Propuestas incluyen campus universitarios 100% ecológicos, convenios con empresas privadas para primer empleo y digitalización de trámites."
+    }
+  ],
+  "elections": [
+    {
+      "title": "Elecciones Presidenciales 2026",
+      "startTime": "2026-08-01T08:00:00Z",
+      "endTime": "2026-08-01T17:00:00Z"
+    }
+  ]
+}

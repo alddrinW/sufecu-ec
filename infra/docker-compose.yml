@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: evoting-db
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: evoting
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+
+  besu:
+    image: hyperledger/besu:latest
+    container_name: evoting-besu
+    environment:
+      - BESU_NETWORK=dev
+      - BESU_MINER_ENABLED=true
+      - BESU_MINER_COINBASE=0xfe3b557e8fb62b89f4916b721be55ceb828dbd73
+      - BESU_RPC_HTTP_ENABLED=true
+      - BESU_RPC_HTTP_API=ETH,NET,WEB3,DEBUG,MINER,TXPOOL
+      - BESU_RPC_HTTP_CORS_ORIGINS="*"
+      - BESU_HOST_ALLOWLIST="*"
+    ports:
+      - "8545:8545"
+
+volumes:
+  db_data:

@@ -1,0 +1,82 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model PoliticalParty {
+  id             Int         @id @default(autoincrement())
+  name           String      @unique
+  acronym        String
+  color          String?     // Hex color code
+  logoUrl        String?
+  representative String?
+  foundationDate DateTime?
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+  candidates     Candidate[]
+}
+
+model Candidate {
+  id             Int             @id @default(autoincrement())
+  fullName       String
+  idHash         String          @unique
+  vicepresident  String?
+  photoUrl       String?
+  planUrl        String?
+  workPlan       String?         @db.Text
+  partyId        Int
+  party          PoliticalParty  @relation(fields: [partyId], references: [id])
+  votes          Int             @default(0)
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  provinceVotes  ProvinceVote[]
+}
+
+model Election {
+  id              Int       @id @default(autoincrement())
+  title           String
+  contractAddress String?
+  merkleRoot      String?
+  startTime       DateTime
+  endTime         DateTime
+  isClosed        Boolean   @default(false)
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  voters          Voter[]
+  provinceVotes   ProvinceVote[]
+}
+
+model Voter {
+  id         Int       @id @default(autoincrement())
+  idNumber   String    @unique // Real ID
+  fullName   String?   // Complete name
+  accessCode String    // PIN Code for login
+  address    String    @unique // Burner Wallet Address
+  privateKey String    // Custodial Private Key
+  province   String    @default("Pichincha") // Ecuadorian Province
+  electionId Int
+  election   Election  @relation(fields: [electionId], references: [id])
+  hasVoted   Boolean   @default(false)
+  createdAt  DateTime  @default(now())
+}
+
+model ProvinceVote {
+  id          Int       @id @default(autoincrement())
+  candidateId Int
+  candidate   Candidate @relation(fields: [candidateId], references: [id])
+  province    String
+  votes       Int       @default(0)
+  electionId  Int
+  election    Election  @relation(fields: [electionId], references: [id])
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  
+  @@unique([candidateId, province, electionId])
+}
